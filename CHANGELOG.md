@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.8 — 2026-12-03
+
+- Add an optional waste ink tank sensor to the maintenance section and visual editor.
+- Display the sensor reading with its original unit.
+
 ## 1.0.7 — 2026-10-25
 
 - Replace external license/version badge images with text links in the HACS documentation.

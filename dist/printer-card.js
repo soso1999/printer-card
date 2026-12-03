@@ -1,7 +1,7 @@
-/*! Printer Card v1.0.7 | MIT License */
+/*! Printer Card v1.0.8 | MIT License */
 // model.js
-const ENTITY_KEYS = ['status', 'cyan', 'magenta', 'yellow', 'black', 'belt', 'fuser', 'drum', 'laser', 'total', 'color', 'bw', 'duplex'];
-const SUPPLY_KEYS = ['belt', 'fuser', 'drum', 'laser'];
+const ENTITY_KEYS = ['status', 'cyan', 'magenta', 'yellow', 'black', 'belt', 'fuser', 'drum', 'laser', 'waste_ink', 'total', 'color', 'bw', 'duplex'];
+const SUPPLY_KEYS = ['belt', 'fuser', 'drum', 'laser', 'waste_ink'];
 const DEFAULT_PATTERNS = Object.freeze({
   no_paper: ['kein papier', 'no paper', 'no-paper', 'paper empty', 'out of paper', 'papier leer'],
   printing: ['printing', 'ausdruck', '=druckt'],
@@ -11,8 +11,8 @@ const DEFAULT_PATTERNS = Object.freeze({
   tray2: ['*z2*', '*fach 2*', '*tray 2*', '*tray2*'],
 });
 const TEXT = {
-  de: {title:'Drucker',status:'Status',cyan:'Cyan',magenta:'Magenta',yellow:'Gelb',black:'Schwarz',belt:'Bandeinheit verbleibend',fuser:'Fixiereinheit verbleibend',drum:'Trommel verbleibend',laser:'Laser verbleibend',total:'Gesamtseiten',color:'Farbseiten',bw:'S/W-Seiten',duplex:'Duplex',ready:'Bereit',printing:'Druckt',powersave:'Energiesparen',no_paper:'Kein Papier',tray1:'Fach 1',tray2:'Fach 2',unknown:'Unbekannt',unavailable:'Nicht verfügbar',low:'Niedrig',setup:'Entitäten im Karteneditor auswählen',missing:'Entität nicht gefunden',more:'Details'},
-  en: {title:'Printer',status:'Status',cyan:'Cyan',magenta:'Magenta',yellow:'Yellow',black:'Black',belt:'Belt unit remaining',fuser:'Fuser unit remaining',drum:'Drum remaining',laser:'Laser remaining',total:'Total pages',color:'Color pages',bw:'B/W pages',duplex:'Duplex',ready:'Ready',printing:'Printing',powersave:'Power save',no_paper:'No paper',tray1:'Tray 1',tray2:'Tray 2',unknown:'Unknown',unavailable:'Unavailable',low:'Low',setup:'Select entities in the card editor',missing:'Entity not found',more:'Details'},
+  de: {title:'Drucker',status:'Status',cyan:'Cyan',magenta:'Magenta',yellow:'Gelb',black:'Schwarz',belt:'Bandeinheit verbleibend',fuser:'Fixiereinheit verbleibend',drum:'Trommel verbleibend',laser:'Laser verbleibend',waste_ink:'Resttintenbehälter',total:'Gesamtseiten',color:'Farbseiten',bw:'S/W-Seiten',duplex:'Duplex',ready:'Bereit',printing:'Druckt',powersave:'Energiesparen',no_paper:'Kein Papier',tray1:'Fach 1',tray2:'Fach 2',unknown:'Unbekannt',unavailable:'Nicht verfügbar',low:'Niedrig',setup:'Entitäten im Karteneditor auswählen',missing:'Entität nicht gefunden',more:'Details'},
+  en: {title:'Printer',status:'Status',cyan:'Cyan',magenta:'Magenta',yellow:'Yellow',black:'Black',belt:'Belt unit remaining',fuser:'Fuser unit remaining',drum:'Drum remaining',laser:'Laser remaining',waste_ink:'Waste ink tank',total:'Total pages',color:'Color pages',bw:'B/W pages',duplex:'Duplex',ready:'Ready',printing:'Printing',powersave:'Power save',no_paper:'No paper',tray1:'Tray 1',tray2:'Tray 2',unknown:'Unknown',unavailable:'Unavailable',low:'Low',setup:'Select entities in the card editor',missing:'Entity not found',more:'Details'},
 };
 function language(config, hass) {
   return config.language === 'auto' ? (hass?.language?.startsWith('de') ? 'de' : 'en') : config.language;
@@ -133,7 +133,7 @@ class PrinterCardEditor extends HTMLElement {
       <label for="language">${de?'Sprache':'Language'}</label><select id="language" data-key="language">${[['auto','Auto'],['de','Deutsch'],['en','English']].map(([v,l])=>`<option value="${v}" ${c.language===v?'selected':''}>${l}</option>`).join('')}</select>
       <fieldset><legend>${de?'Entitäten':'Entities'}</legend><small>${de?'Alle Felder sind optional. ID eingeben oder Vorschlag auswählen. Leeres Feld blendet den Wert aus.':'All fields are optional. Enter an ID or select a suggestion. Empty fields hide the value.'}</small>
       <datalist id="entities"></datalist>${entityInputs(ENTITY_KEYS.filter(key=>!SUPPLY_KEYS.includes(key)))}</fieldset>
-      <fieldset><legend>${de?'Verbrauchsmaterialien · Restlebensdauer':'Maintenance supplies · Remaining life'}</legend><small>${de?'Optional: Pro Komponente eine Entität auswählen. Prozent- oder Restseitenwerte werden mit ihrer Einheit angezeigt. Leer lassen zum Ausblenden.':'Optional: Select an entity for each component. Percentages or remaining page counts keep their units. Leave empty to hide.'}</small>${entityInputs(SUPPLY_KEYS)}</fieldset>
+      <fieldset><legend>${de?'Verbrauchsmaterialien':'Maintenance supplies'}</legend><small>${de?'Optional: Pro Komponente eine Entität auswählen. Prozent- oder Restseitenwerte werden mit ihrer Einheit angezeigt. Leer lassen zum Ausblenden.':'Optional: Select an entity for each component. Percentages or remaining page counts keep their units. Leave empty to hide.'}</small>${entityInputs(SUPPLY_KEYS)}</fieldset>
       <fieldset><legend>${de?'Darstellung':'Appearance'}</legend>
       <label class="check"><input type="checkbox" data-key="animation" ${c.animation?'checked':''}>${de?'Druck- und Warnanimationen':'Printing and warning animations'}</label>
       <label class="check"><input type="checkbox" data-key="toner_warning" ${c.toner_warning?'checked':''}>${de?'Tonerwarnung anzeigen':'Show low toner warning'}</label>

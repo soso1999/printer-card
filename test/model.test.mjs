@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 import {ENTITY_KEYS,SUPPLY_KEYS,normalizeConfig,classifyStatus,percentage,matches,escapeHTML,displayState} from '../src/model.js';
 const config=normalizeConfig({});
 
-test('Current entity model exposes all 13 optional assignments',()=>{
-  assert.deepEqual(ENTITY_KEYS,['status','cyan','magenta','yellow','black','belt','fuser','drum','laser','total','color','bw','duplex']);
-  assert.deepEqual(SUPPLY_KEYS,['belt','fuser','drum','laser']);
+test('Current entity model exposes all 14 optional assignments',()=>{
+  assert.deepEqual(ENTITY_KEYS,['status','cyan','magenta','yellow','black','belt','fuser','drum','laser', 'waste_ink','total','color','bw','duplex']);
+  assert.deepEqual(SUPPLY_KEYS,['belt','fuser','drum','laser', 'waste_ink']);
 });
 
 test('German and English states; paper errors take priority',()=>{

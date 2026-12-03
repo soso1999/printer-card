@@ -17,8 +17,8 @@ try{
  assert.equal(await card.locator('.toner').count(),4);
  assert.equal(await card.locator('.warning').count(),1);
  assert.equal(await card.locator('.supply').count(),4);
- assert.equal(await editor.locator('[data-entity]').count(),13);
- assert.equal(await editor.locator('datalist option').count(),13);
+ assert.equal(await editor.locator('[data-entity]').count(),14);
+ assert.equal(await editor.locator('datalist option').count(),14);
  assert.match(await card.locator('.supply').filter({hasText:'Trommel'}).locator('strong').textContent(),/Seiten/);
  await page.screenshot({path:resolve(root,'demo/preview.png'),fullPage:false});
  await page.selectOption('#state','Ausdruck');

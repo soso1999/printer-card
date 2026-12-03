@@ -2,7 +2,7 @@
 
 Eine eigenständige **Home-Assistant-Lovelace-Karte** für Druckerstatus, vertikale **C/M/Y/K-Tonerstände**, optionale Wartungskomponenten und Seitenzähler – inklusive grafischem Konfigurationseditor.
 
-[Lizenz: MIT](LICENSE) · [Version 1.0.7](CHANGELOG.md)
+[Lizenz: MIT](LICENSE) · [Version 1.0.8](CHANGELOG.md)
 
 ![Karte und grafischer Editor](demo/preview.png)
 
@@ -16,7 +16,7 @@ Wenn dir **Printer Card** gefällt und du die weitere Entwicklung unterstützen 
 
 ## Funktionen
 
-- **13 frei zuweisbare Entitäten:** Status, Cyan, Magenta, Gelb, Schwarz, Bandeinheit, Fixiereinheit, Trommel, Laser, Gesamtseiten, Farbseiten, S/W-Seiten und Duplex.
+- **14 frei zuweisbare Entitäten:** Status, Cyan, Magenta, Gelb, Schwarz, Bandeinheit, Fixiereinheit, Trommel, Laser, Resttintenbehälter, Gesamtseiten, Farbseiten, S/W-Seiten und Duplex.
 - Alle Zuordnungen sind optional; nicht konfigurierte Werte werden ausgeblendet. Auch reine Schwarzweißdrucker funktionieren.
 - Grafischer Editor mit durchsuchbaren Vorschlägen aller vorhandenen Entitäts-IDs samt Anzeigenamen.
 - Vertikale C/M/Y/K-Kartuschen mit einstellbarer Tonerwarnung.
@@ -89,7 +89,7 @@ resources:
     type: module
 ```
 
-Bei Updates Browsercache leeren oder die Ressourcen-URL um eine Versionsabfrage wie `?v=1.0.7` ergänzen. Jede Distribution nur einmal als Ressource laden.
+Bei Updates Browsercache leeren oder die Ressourcen-URL um eine Versionsabfrage wie `?v=1.0.8` ergänzen. Jede Distribution nur einmal als Ressource laden.
 
 ## Konfiguration
 
@@ -112,6 +112,7 @@ entities:
   fuser: ""
   drum: ""
   laser: ""
+  waste_ink: ""
   total: ""
   color: ""
   bw: ""
@@ -122,7 +123,7 @@ entities:
 | --- | --- | --- |
 | `name` | leer | Titel; sonst Anzeigename der Statusentität oder „Drucker“ |
 | `language` | `auto` | `auto`, `de` oder `en`; automatisch anhand der HA-Sprache |
-| `entities` | `{}` | Frei gewählte Entitäts-IDs für die 13 optionalen Felder |
+| `entities` | `{}` | Frei gewählte Entitäts-IDs für die 14 optionalen Felder |
 | `animation` | `true` | Druck- und Warnanimationen; Statusfarben bleiben aktiv |
 | `toner_warning` | `true` | Warnrahmen und „Niedrig“ bei Toner unter/gleich der Grenze |
 | `warning_threshold` | `20` | Prozentgrenze von 0 bis 100 |
@@ -135,6 +136,8 @@ Tonerentitäten müssen den **verbleibenden Prozentwert** liefern. Zahlen und Pr
 `unknown`, `unavailable`, leere und ungültige Tonerwerte erscheinen als **—**, nicht als 0 %.
 
 ### Wartungskomponenten
+
+Für einen Resttintenbehälter wähle im Karteneditor unter Verbrauchsmaterialien den passenden Sensor aus oder setze `entities.waste_ink` in YAML. Beim Epson ET-4810 kann das der Sensor „Cleaning level“ sein. Die Karte zeigt seinen Prozentwert unverändert an.
 
 `belt`, `fuser`, `drum` und `laser` sind optional. Die Karte zeigt den Sensorwert samt vorhandener Einheit an. Damit funktionieren beispielsweise Prozentwerte oder Restseiten.
 
@@ -222,7 +225,7 @@ npm install --no-save --package-lock=false playwright
 node scripts/browser-test.mjs
 ```
 
-Der Test prüft die gebaute Karte, alle 13 Editorfelder, vier Wartungskomponenten, Änderungen im Visual Editor, fehlende Werte, HTML-Escaping, Klickereignisse, mobile Darstellung, dunkles Theme und reduzierte Bewegung.
+Der Test prüft die gebaute Karte, die Editorfelder, Wartungskomponenten, Änderungen im Visual Editor, fehlende Werte, HTML-Escaping, Klickereignisse, mobile Darstellung, dunkles Theme und reduzierte Bewegung.
 
 Siehe [VALIDATION.md](VALIDATION.md) für den dokumentierten Prüfstand.
 
@@ -232,7 +235,7 @@ Siehe [VALIDATION.md](VALIDATION.md) für den dokumentierten Prüfstand.
 2. `npm run check` ausführen.
 3. Sicherstellen, dass `dist/printer-card.js` und `printer-card.js` identisch sind.
 4. Änderungen committen und pushen.
-5. Einen Tag im Format `v1.0.7` pushen.
+5. Einen Tag im Format `v1.0.8` pushen.
 
 Der Release-Workflow prüft, ob Tag und `package.json`-Version zusammenpassen, baut die Karte erneut und erstellt ein GitHub-Release mit `printer-card.js` als Asset.
 
